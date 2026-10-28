@@ -9,12 +9,12 @@
 
 처음이라면 아래 순서로 읽으면 된다.
 
-1. [차량 앱 설치와 처음 설정](차량-앱-설치)
-2. [휴대전화에서 마중 요청하기](웹에서-시작하기)
-3. [두 사람이 함께 테스트하기](함께-테스트하기)
+1. [차량 앱 설치와 처음 설정](https://github.com/majung-team/majung/wiki/차량-앱-설치)
+2. [휴대전화에서 마중 요청하기](https://github.com/majung-team/majung/wiki/웹에서-시작하기)
+3. [두 사람이 함께 테스트하기](https://github.com/majung-team/majung/wiki/함께-테스트하기)
 
 웹 주소만 열어도 사용할 수 있지만, 차량 앱이 실행 중이고 내비에서 경로가 확인돼야 위치와 도착 시간을 볼 수 있다. 아직 실차에서 검증한 서비스는 아니다.
 
-코드 구조와 운영 확인은 [아키텍처](https://github.com/majung-team/majung/blob/main/docs/architecture.md), [배포 확인](https://github.com/majung-team/majung/blob/main/docs/runtime-2026-10-28.md), [개발 규칙](https://github.com/majung-team/majung/blob/main/CONTRIBUTING.md)을 참고한다.
+코드 구조와 운영 확인은 [아키텍처](https://github.com/majung-team/majung/blob/main/docs/architecture.md), [배포 확인](https://github.com/majung-team/majung/blob/main/docs/runtime-2026-10-28.md), [개발 규칙](https://github.com/majung-team/majung/blob/main/docs/../CONTRIBUTING.md)을 참고한다.
 
 현재 개발은 승준이 혼자 이어간다. 초기 기여와 실제 반영은 [개발 현황과 PR 근거](https://github.com/majung-team/majung/blob/main/docs/development-status.md)를 본다.
