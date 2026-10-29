@@ -18,3 +18,9 @@
 코드 구조와 운영 확인은 [아키텍처](https://github.com/majung-team/majung/blob/main/docs/architecture.md), [배포 확인](https://github.com/majung-team/majung/blob/main/docs/runtime-2026-10-29.md), [개발 규칙](https://github.com/majung-team/majung/blob/main/CONTRIBUTING.md)을 참고한다.
 
 현재 개발은 승준이 혼자 이어간다. 초기 기여와 실제 반영은 [개발 현황과 PR 근거](https://github.com/majung-team/majung/blob/main/docs/development-status.md)를 본다.
+
+## 최신 시연 · 10월 29일
+
+https://github.com/user-attachments/assets/7f3cfe17-2eab-4dba-a717-89d402aa45bb
+
+링크 참여 → SDK ETA → 준비 완료 → 수동 도착 → 탑승 완료를 약 41초로 촬영했다. 로컬 API로 시험용 픽업을 미리 만든 영상이며 실차·실제 휴대전화 시연은 아니다. [촬영 조건과 재현 방법](https://github.com/majung-team/majung/blob/main/docs/pickup-demo.md)
