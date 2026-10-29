@@ -21,6 +21,6 @@
 
 ## 최신 시연 · 10월 29일
 
-https://github.com/user-attachments/assets/7f3cfe17-2eab-4dba-a717-89d402aa45bb
+https://github.com/user-attachments/assets/e181fcc1-599f-47e9-ac96-98135dae2f24
 
 링크 참여 → SDK ETA → 준비 완료 → 수동 도착 → 탑승 완료를 약 41초로 촬영했다. 로컬 API로 시험용 픽업을 미리 만든 영상이며 실차·실제 휴대전화 시연은 아니다. [촬영 조건과 재현 방법](https://github.com/majung-team/majung/blob/main/docs/pickup-demo.md)
