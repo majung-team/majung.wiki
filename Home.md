@@ -24,3 +24,9 @@
 https://github.com/user-attachments/assets/e181fcc1-599f-47e9-ac96-98135dae2f24
 
 링크 참여 → SDK ETA → 준비 완료 → 수동 도착 → 탑승 완료를 약 41초로 촬영했다. 로컬 API로 시험용 픽업을 미리 만든 영상이며 실차·실제 휴대전화 시연은 아니다. [촬영 조건과 재현 방법](https://github.com/majung-team/majung/blob/main/docs/pickup-demo.md)
+
+## 제출 자료
+
+[제출 안내](https://github.com/majung-team/majung/blob/main/docs/submission-guide.md) · [제출 점검표](https://github.com/majung-team/majung/blob/main/docs/submission-checklist.md)
+
+현재 APK는 [0.2.14-preview](https://github.com/majung-team/majung-vehicle-app/releases/tag/v0.2.14-preview.20261029)다. 접수양식은 대표자가 수정한 비공개 원본을 사용한다. 추가 테스트는 보류하고 제출 자료를 정리하며, 실차·휴대전화 전체 픽업 시험은 완료로 표시하지 않는다.
