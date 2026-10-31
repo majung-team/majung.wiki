@@ -171,6 +171,16 @@ https://github.com/user-attachments/assets/e181fcc1-599f-47e9-ac96-98135dae2f24
 
 ---
 
+### 10월 31일 경유지·복구·ETA 보완
+
+차량 APK [0.2.16-preview](https://github.com/majung-team/majung-vehicle-app/releases/tag/v0.2.16-preview.20261031)에 기존 경유지 좌표 확인과 장소 재선택을 추가했다. 내비의 최근 장소에서도 위치를 찾지 못하면 운전자가 경유지 위치를 다시 선택하고 순서와 최종 목적지를 확인한다.
+
+앱을 다시 실행하면 서버에서 진행 상태를 확인하며, 운전자가 공유 재개를 확인하기 전에는 위치를 다시 보내지 않는다. [복구·ETA·권한 검증](https://github.com/majung-team/majung-backend/blob/main/docs/stability-verification.md)과 [백업·운영 점검](https://github.com/majung-team/majung-backend/blob/main/docs/operations-recovery.md)에 시험 범위와 남은 항목을 기록했다.
+
+실제 시동 종료와 휴대전화 푸시 수신은 별도 시험이다. 10월 29일 시연 영상은 이번 APK보다 이전 화면과 기능으로 촬영했다.
+
+---
+
 ## 8. 개인정보 및 위치 정보 안내
 
 마중은 픽업 과정에서 차량 위치와 예상 도착 시간 정보를 사용한다.
