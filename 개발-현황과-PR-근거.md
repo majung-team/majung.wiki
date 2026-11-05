@@ -26,6 +26,18 @@
 
 ## 2. 개발 진행 기록
 
+### 2026년 11월 5일
+
+입력 중 도착·취소 안내, 메시지 50자 제한·초안 보존, 픽업별 알림 이동, 지도 다시 찾기와 새 초대 표시를 보완했다. 차량의 도착·탑승 완료 버튼은 화면 하단에 고정했다.
+
+- [웹 #90](https://github.com/majung-team/majung-web/pull/90): Node 시험 87개 통과, 운영 배포 완료.
+- [서버 #69](https://github.com/majung-team/majung-backend/pull/69): Java 시험 115개·배포 시험 27개 통과, 운영 DB 백업·컬럼 추가 후 배포 완료.
+- [차량 #119](https://github.com/majung-team/majung-vehicle-app/pull/119): 공식 Pleos 2.1 하단 버튼 기기 시험 1개 통과, 서명 APK 0.2.24-preview 게시.
+- [항목별 기록과 확인 범위](https://github.com/majung-team/majung/blob/main/docs/critical-feedback-2026-11-05.md)
+
+실제 휴대전화 푸시 수신·실차 시험과 기존 기기 시험 종료 대기 이슈 #116은 별도로 남아 있다.
+
+
 ### 2026년 10월 29일
 
 **차량 앱**
