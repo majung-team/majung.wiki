@@ -165,7 +165,8 @@ https://github.com/user-attachments/assets/e181fcc1-599f-47e9-ac96-98135dae2f24
 - [프로젝트 소개](https://github.com/majung-team/majung)
 - [시스템 아키텍처](https://github.com/majung-team/majung/blob/main/docs/architecture.md)
 - [개발 현황 및 PR 근거](https://github.com/majung-team/majung/blob/main/docs/development-status.md)
-- [운영 및 배포 확인](https://github.com/majung-team/majung/blob/main/docs/runtime-2026-10-29.md)
+- [운영 버전과 검증 결과](https://github.com/majung-team/majung/blob/main/docs/development-status.md#11월-9일--첫-초대와-픽업-복구)
+- [최신 서명 APK](https://github.com/majung-team/majung-vehicle-app/releases/latest)
 - [차량용 앱 Releases](https://github.com/majung-team/majung-vehicle-app/releases)
 - [제출 및 검증 자료](https://github.com/majung-team/majung/blob/main/docs/submission-guide.md)
 
@@ -173,7 +174,7 @@ https://github.com/user-attachments/assets/e181fcc1-599f-47e9-ac96-98135dae2f24
 
 ### 11월 2일 복구 수정 APK
 
-현재 설치 파일은 [0.2.17-preview](https://github.com/majung-team/majung-vehicle-app/releases/tag/v0.2.17-preview.20261102)다. SDK 연결이 끊기거나 응답이 없을 때 경로 변경 대기 상태를 정리하고, 앱 재실행 후 장소 좌표를 검증하지 못하면 서버의 이전 차량 위치를 지운다. 기존 0.2.16과 서명이 같으며 공식 Pleos 에뮬레이터에서 업데이트 설치와 기동을 확인했다. 실제 시동 종료·재시동 시험과는 구분한다.
+11월 2일에는 [0.2.17-preview](https://github.com/majung-team/majung-vehicle-app/releases/tag/v0.2.17-preview.20261102)를 배포했다. SDK 연결이 끊기거나 응답이 없을 때 경로 변경 대기 상태를 정리하고, 앱 재실행 후 장소 좌표를 검증하지 못하면 서버의 이전 차량 위치를 지운다. 기존 0.2.16과 서명이 같으며 공식 Pleos 에뮬레이터에서 업데이트 설치와 기동을 확인했다. 실제 시동 종료·재시동 시험과는 구분한다.
 
 ### 10월 31일 경유지·복구·ETA 보완
 

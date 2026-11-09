@@ -16,7 +16,7 @@
 | 구분 | 문서 | 내용 |
 | --- | --- | --- |
 | 개발 현황 | [기능별 PR·커밋 기록](https://github.com/majung-team/majung/blob/main/docs/development-status.md) | 기능 구현, 작성 커밋 및 남은 확인 사항 |
-| 운영 현황 | [운영 버전 및 검증 범위](https://github.com/majung-team/majung/blob/main/docs/runtime-2026-10-29.md) | 서버·웹·차량 앱 운영 상태 |
+| 운영 현황 | [운영 버전 및 검증 범위](https://github.com/majung-team/majung/blob/main/docs/development-status.md#11월-9일--첫-초대와-픽업-복구) | 서버·웹·차량 앱 운영 상태 |
 | 향후 작업 | [남은 개발 및 검증](https://github.com/majung-team/majung/blob/main/docs/remaining-work.md) | 미완료 기능 및 실기기 검증 |
 | 역할 분담 | [노션 역할표](https://app.notion.com/p/10-4026da9ae26a80c6bb08c5550c5d02be) | 초기 역할 분담 및 개발 계획 |
 
@@ -25,6 +25,10 @@
 ---
 
 ## 2. 개발 진행 기록
+
+### 2026년 11월 9일
+
+Chrome에서 초대 재시도·참여·재접속·취소를 확인했다. Pleos에서는 장소 변경, 앱 강제 종료 후 공유 재개, 두 번째 대기 픽업을 확인했다. 최신 버전의 iPhone 전체 픽업 흐름과 실차 시동 종료·재시동 시험은 남아 있다.
 
 ### 2026년 11월 5일
 
