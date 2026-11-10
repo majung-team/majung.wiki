@@ -16,7 +16,7 @@
 | 구분 | 문서 | 내용 |
 | --- | --- | --- |
 | 개발 현황 | [기능별 PR·커밋 기록](https://github.com/majung-team/majung/blob/main/docs/development-status.md) | 기능 구현, 작성 커밋 및 남은 확인 사항 |
-| 운영 현황 | [운영 버전 및 검증 범위](https://github.com/majung-team/majung/blob/main/docs/development-status.md#11월-9일--첫-초대와-픽업-복구) | 서버·웹·차량 앱 운영 상태 |
+| 운영 현황 | [운영 버전 및 검증 범위](https://github.com/majung-team/majung/blob/main/docs/runtime-2026-10-29.md) | 서버·웹·차량 앱 운영 상태 |
 | 향후 작업 | [남은 개발 및 검증](https://github.com/majung-team/majung/blob/main/docs/remaining-work.md) | 미완료 기능 및 실기기 검증 |
 | 역할 분담 | [노션 역할표](https://app.notion.com/p/10-4026da9ae26a80c6bb08c5550c5d02be) | 초기 역할 분담 및 개발 계획 |
 
@@ -26,21 +26,19 @@
 
 ## 2. 개발 진행 기록
 
-### 2026년 11월 9일
+### 2026년 11월 9일 ~ 11월 10일
 
-Chrome에서 초대 재시도·참여·재접속·취소를 확인했다. Pleos에서는 장소 변경, 앱 강제 종료 후 공유 재개, 두 번째 대기 픽업을 확인했다. 최신 버전의 iPhone 전체 픽업 흐름과 실차 시동 종료·재시동 시험은 남아 있다.
+**차량 앱 · 서버 · 모바일 웹**
 
-### 2026년 11월 5일
+- 차량 서명 APK [`0.2.29-preview`](https://github.com/majung-team/majung-vehicle-app/releases/tag/v0.2.29-preview.20261109) (버전 코드 31, 소스 `6d599f1`) 배포 및 Pleos 에뮬레이터 설치·실행 확인
+- 초대 링크 사전 확인([서버 #73](https://github.com/majung-team/majung-backend/pull/73)), 초대 만료·일시 연결 실패 구분 및 지도 오류 시 재시도 안내([웹 #108](https://github.com/majung-team/majung-web/pull/108) · [#110](https://github.com/majung-team/majung-web/pull/110)), 내비 복귀 후 장소 제안 확인 및 앱 재실행 후 픽업 공유 재개([차량 #132](https://github.com/majung-team/majung-vehicle-app/pull/132)) 반영
 
-입력 중 도착·취소 안내, 메시지 50자 제한·초안 보존, 픽업별 알림 이동, 지도 다시 찾기와 새 초대 표시를 보완했다. 차량의 도착·탑승 완료 버튼은 화면 하단에 고정했다.
+**내비 연동 시연 영상 촬영 (2026.11.10)**
 
-- [웹 #90](https://github.com/majung-team/majung-web/pull/90): Node 시험 87개 통과, 운영 배포 완료.
-- [서버 #69](https://github.com/majung-team/majung-backend/pull/69): Java 시험 115개·배포 시험 27개 통과, 운영 DB 백업·컬럼 추가 후 배포 완료.
-- [차량 #119](https://github.com/majung-team/majung-vehicle-app/pull/119): 공식 Pleos 2.1 하단 버튼 기기 시험 1개 통과, 서명 APK 0.2.24-preview 게시.
-- [항목별 기록과 확인 범위](https://github.com/majung-team/majung/blob/main/docs/critical-feedback-2026-11-05.md)
+- 운영 서버(`3546902`), 탑승자 웹(`30e28d2`), 차량 앱 `0.2.29-preview`를 연결해 약 1분 36초 분량의 내비 연동 시연 영상([`docs/media/pickup-demo.mp4`](https://github.com/majung-team/majung/raw/main/docs/media/pickup-demo.mp4)) 촬영
+- 기본 픽업 흐름(0:00~0:45), 내비 화면 위 탑승자 메시지 알림 및 에뮬레이터 안내 음성(TTS, 0:45~0:51), 장소 변경 제안(`광교중앙역`)과 내비 화면 위 ‘수락 및 내비 변경’을 통한 경유지 경로 추가·웹 약속 장소 갱신(0:51~1:19), 구현 기능 및 검증 범위 요약 카드(1:19~1:36) 수록
 
-실제 휴대전화 푸시 수신·실차 시험과 기존 기기 시험 종료 대기 이슈 #116은 별도로 남아 있다.
-
+[시연 촬영 조건 및 상세 안내](https://github.com/majung-team/majung/blob/main/docs/pickup-demo.md)
 
 ### 2026년 10월 29일
 
@@ -115,7 +113,7 @@ Chrome에서 초대 재시도·참여·재접속·취소를 확인했다. Pleos�
 | 차량 앱 | Pleos 공식 에뮬레이터 기반 검증 |
 | 모바일 웹 | 주요 기능 구현 및 일부 실제 iPhone Chrome 검증 |
 | 백엔드 서버 | 공개 서버 운영 및 배포 |
-| 시연 영상 | 에뮬레이터 기반 기본 흐름 촬영 |
+| 시연 영상 | 에뮬레이터·운영 서버 기반 내비 연동 및 픽업 흐름 촬영 (2026.11.10, 1분 36초) |
 | 실제 휴대전화 전체 픽업 | 추가 검증 필요 |
 | 푸시 알림 배너 | 실제 기기 검증 필요 |
 | LTE·Wi-Fi 전환 | 추가 검증 필요 |

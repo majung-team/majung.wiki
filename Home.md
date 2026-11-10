@@ -108,23 +108,19 @@
 
 ## 5. 서비스 시연 영상
 
-### 주요 기능 시연 (2026.10.29)
+### 픽업 및 내비 연동 시연 (2026.11.10 · 차량 앱 0.2.29-preview)
 
-https://github.com/user-attachments/assets/e181fcc1-599f-47e9-ac96-98135dae2f24
-
-약 41초 분량으로 다음 흐름을 담았다.
-
-1. 초대 링크로 픽업 참여
-2. 차량 SDK 예상 도착 시간 확인
-3. 탑승자 준비 완료 상태 반영
-4. 수동 도착 처리
-5. 탑승 완료 및 픽업 종료
+- **[시연 영상 MP4 보기 (1분 36초 · 음성 포함)](https://github.com/majung-team/majung/raw/main/docs/media/pickup-demo.mp4)**
+- **초대 참여부터 탑승 완료까지 (`0:00 ~ 0:45`)**: 차량 앱에서 만날 장소 확인 및 초대(초대 QR 가림) → 탑승자 웹 초대 링크 참여 → 차량 위치와 예상 도착 시간 확인 → 준비 완료 반영 → 도착 및 탑승 확인 후 양쪽 픽업·위치 공유 종료
+- **차량 내비 연동 및 음성 안내 (`0:45 ~ 1:19`)**: 차량 내비게이션과 탑승자 웹 나란히 표시 → 탑승자가 ‘지금 내려가요’ 전송 시 내비 화면 위 알림 및 에뮬레이터 안내 음성(TTS) 출력 → 광교중앙역 장소 변경 제안 후 내비 화면에서 ‘수락 및 내비 변경’ 선택 시 최종 목적지를 유지한 채 경유지 경로 열림 → 새 경로 안내 시작 및 탑승자 웹 약속 장소 변경
+- **구현 기능 및 검증 범위 요약 (`1:19 ~ 1:36`)**: 차량 직접 초대, 탑승자 요청·대기열, 주행 중 조작 제한, 도착 전 웹 알림, 끊김 복구 안내
+- 이전 기본 흐름 시연(2026.10.29, 약 41초): https://github.com/user-attachments/assets/e181fcc1-599f-47e9-ac96-98135dae2f24
 
 > **시연 환경**
 >
-> 로컬 API에서 시험용 픽업을 미리 생성한 뒤 공식 에뮬레이터에서 촬영한 영상이다.
+> 공식 Pleos Connect 에뮬레이터(`0.2.29-preview`)와 운영 서버(`majung.cloud`)를 연결해 촬영한 영상이다.
 >
-> 실제 차량이나 실제 휴대전화에서 전체 픽업 과정을 검증한 영상은 아니다.
+> 실제 차량 주행이나 실제 휴대전화 푸시 알림 수신을 검증한 영상은 아니다.
 
 [촬영 조건 및 재현 방법](https://github.com/majung-team/majung/blob/main/docs/pickup-demo.md)
 
@@ -165,16 +161,19 @@ https://github.com/user-attachments/assets/e181fcc1-599f-47e9-ac96-98135dae2f24
 - [프로젝트 소개](https://github.com/majung-team/majung)
 - [시스템 아키텍처](https://github.com/majung-team/majung/blob/main/docs/architecture.md)
 - [개발 현황 및 PR 근거](https://github.com/majung-team/majung/blob/main/docs/development-status.md)
-- [운영 버전과 검증 결과](https://github.com/majung-team/majung/blob/main/docs/development-status.md#11월-9일--첫-초대와-픽업-복구)
-- [최신 서명 APK](https://github.com/majung-team/majung-vehicle-app/releases/latest)
+- [운영 및 배포 확인](https://github.com/majung-team/majung/blob/main/docs/runtime-2026-10-29.md)
 - [차량용 앱 Releases](https://github.com/majung-team/majung-vehicle-app/releases)
 - [제출 및 검증 자료](https://github.com/majung-team/majung/blob/main/docs/submission-guide.md)
 
 ---
 
-### 11월 2일 복구 수정 APK
+### 11월 9일 0.2.29-preview 배포 APK 및 11월 10일 내비 연동 시연
 
-11월 2일에는 [0.2.17-preview](https://github.com/majung-team/majung-vehicle-app/releases/tag/v0.2.17-preview.20261102)를 배포했다. SDK 연결이 끊기거나 응답이 없을 때 경로 변경 대기 상태를 정리하고, 앱 재실행 후 장소 좌표를 검증하지 못하면 서버의 이전 차량 위치를 지운다. 기존 0.2.16과 서명이 같으며 공식 Pleos 에뮬레이터에서 업데이트 설치와 기동을 확인했다. 실제 시동 종료·재시동 시험과는 구분한다.
+현재 설치 파일은 [0.2.29-preview](https://github.com/majung-team/majung-vehicle-app/releases/tag/v0.2.29-preview.20261109) (버전 코드 31)다. 초대 링크 사전 확인, 장소 제안 확인 복귀, 앱 재실행 후 픽업 공유 재개, 대기 픽업 경유지 안내를 Pleos 에뮬레이터와 운영 서버(`majung.cloud`)에서 확인하고 11월 10일 내비 연동 시연 영상을 촬영했다.
+
+### 11월 4일 0.2.20-preview 배포 APK
+
+현재 설치 파일은 [0.2.20-preview](https://github.com/majung-team/majung-vehicle-app/releases/tag/v0.2.20-preview.20261104)다. 7대 계층 클린 아키텍처 정위치화, 내비게이션 목적지 없는 상태에서 요청 수락 시 바로 목적지 자동 설정(`navigateToPickup`), 목적지 부재 시 안내 및 원터치 [내비게이션 열기] 버튼, 탑승자 웹 장소 제안 피드백 및 SSE 실시간 플로팅 토스트/모바일 햅틱 알림이 적용되었다. 기존 0.2.16과 서명이 같으며 공식 Pleos 에뮬레이터에서 업데이트 설치와 기동을 확인했다. 실제 시동 종료·재시동 시험과는 구분한다.
 
 ### 10월 31일 경유지·복구·ETA 보완
 
