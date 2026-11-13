@@ -158,14 +158,12 @@
 
 개발·검증 과정에서 실제로 부딪힌 문제와 해결 과정을 정리한 기술 기록이다.
 
-| 영역 | 기술 기록 |
-| --- | --- |
-| 내비 | [Pleos 내비가 경유지 좌표 0을 돌려줄 때 경로는 어떻게 지킬까? — ID 1:1 대조·목적지 재선택 복구(#113)·루프 차단](https://github.com/majung-team/majung/wiki/Pleos-내비가-경유지-좌표-0을-돌려줄-때-경로는-어떻게-지킬까) |
-| 복구 | [앱이 꺼지거나 내비에서 돌아와도 픽업은 이어질까? — Keystore AES-GCM 세션·재개 확인·내비 복귀(#132)](https://github.com/majung-team/majung/wiki/앱이-꺼지거나-내비에서-돌아와도-픽업은-이어질까) |
-| 주행 | [내비 화면만 보고 있어도 요청과 메시지를 알릴 수 있을까? — 헤드업 알림·Pleos TTS·주행 제한·테스트 기록(#115, #117)](https://github.com/majung-team/majung/wiki/내비-화면만-보고-있어도-요청과-메시지를-알릴-수-있을까) |
-| 종료 | [픽업이 끝나거나 연결을 끊으면 위치 공유는 바로 멈출까? — 해제 차단(#64)·초대 검증·ETA 이중 차감 방지 계약](https://github.com/majung-team/majung/wiki/픽업이-끝나거나-연결을-끊으면-위치-공유는-바로-멈출까) |
-| 운영 | [단일 VM Blue-Green 배포와 예약 백업은 왜 중간에 멈췄을까? — 슬롯 권한(#66)·기동 32초(#75)·백업 WIF 복구(#56, #62)](https://github.com/majung-team/majung/wiki/단일-VM-Blue-Green-배포와-예약-백업은-왜-중간에-멈췄을까) |
-| 연동 | [휴대전화 QR 연결과 웹·iOS 실시간 상태는 왜 어긋났을까? — QR 확인 자동화·SSE 신호 재조회·iOS UI 테스트 경합 분리](https://github.com/majung-team/majung/wiki/휴대전화-QR-연결과-웹-iOS-실시간-상태는-왜-어긋났을까) |
+- **내비 · 경로 복구**: [Pleos 내비가 경유지 좌표 0을 돌려줄 때 경로는 어떻게 지킬까?](https://github.com/majung-team/majung/wiki/Pleos-내비가-경유지-좌표-0을-돌려줄-때-경로는-어떻게-지킬까) — ID 1:1 대조·목적지 재선택 복구(#113)·연결 루프 차단
+- **복구 · 보안 저장**: [앱이 꺼지거나 내비에서 돌아와도 픽업은 이어질까?](https://github.com/majung-team/majung/wiki/앱이-꺼지거나-내비에서-돌아와도-픽업은-이어질까) — Keystore AES-GCM 세션·운전자 재개 확인·내비 복귀(#132)
+- **주행 · 알림 · TTS**: [내비 화면만 보고 있어도 요청과 메시지를 알릴 수 있을까?](https://github.com/majung-team/majung/wiki/내비-화면만-보고-있어도-요청과-메시지를-알릴-수-있을까) — 헤드업 알림·Pleos TTS·주행 제한·기기 시험 기록(#115, #117)
+- **종료 · ETA 계약**: [픽업이 끝나거나 연결을 끊으면 위치 공유는 바로 멈출까?](https://github.com/majung-team/majung/wiki/픽업이-끝나거나-연결을-끊으면-위치-공유는-바로-멈출까) — 해제 차단(#64)·초대 검증·ETA 이중 차감 방지 계약
+- **운영 · 백업**: [단일 VM Blue-Green 배포와 예약 백업은 왜 중간에 멈췄을까?](https://github.com/majung-team/majung/wiki/단일-VM-Blue-Green-배포와-예약-백업은-왜-중간에-멈췄을까) — 슬롯 권한(#66)·기동 32초(#75)·백업 WIF 복구(#56, #62)
+- **연동 · 실시간 동기화**: [휴대전화 QR 연결과 웹·iOS 실시간 상태는 왜 어긋났을까?](https://github.com/majung-team/majung/wiki/휴대전화-QR-연결과-웹-iOS-실시간-상태는-왜-어긋났을까) — QR 확인 자동화·웹 SSE 재조회·iOS UI 테스트 경합 분리(#29)
 
 ---
 
