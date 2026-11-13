@@ -40,6 +40,12 @@
 4. 응답에서 `poiId`가 빠졌거나 중복되거나 불일치하면, 생성·공유를 즉시 차단하고 `NavigationFailure.WAYPOINT_COORDINATES_UNAVAILABLE`로 전환한다.
 5. 정상적인 비-0 좌표가 돌아오면 보정 로직을 타지 않고 SDK 원본 좌표를 그대로 쓴다. 나중에 SDK가 수정돼 정상 좌표를 주더라도 별도 수정 없이 그대로 통과하게 두기 위해서다.
 
+| 경유지 상황 | 좌표 대조 · 복구 규칙 | 실패 시 동작 |
+| --- | --- | --- |
+| **정상 비-0 좌표 응답** | SDK 원본 위·경도 그대로 사용 | 보정 없이 통과 |
+| **마중이 추가한 경유지 `(0, 0)`** | `poiId` 유일성 + 1:1 매칭 시 요청 좌표 보정 | `WAYPOINT_COORDINATES_UNAVAILABLE` |
+| **기존 경유지 `(0, 0)`** | `getRecentDestinationInfo()`(8초) 1건 일치 복원 | 운전자가 **위치 다시 선택** 재지정 |
+
 이 보정은 "입력에 ID가 없어서 마중이 발급한 경우"에만 동작한다. 이미 내비에 들어있던 기존 경유지(마중이 추가한 적이 없는 경유지)가 좌표 0을 돌려줄 때는 어떻게 할지가 다음 문제였다.
 
 ---
@@ -50,7 +56,8 @@
 
 최근 장소 목록에서도 못 찾으면 임의로 복구하지 않는다. 대신 **경유지에서 만나기** 흐름에서 운전자가 최근 장소 목록에서 직접 지점을 다시 고르고, 경유지 전체 순서와 유지할 최종 목적지를 눈으로 확인한 뒤 경로를 다시 맞추게 했다.
 
-그리고 이 현상은 앱 코드 안에서만 땜질하고 끝내지 않았다. 2026년 10월 29일 공모전 공식 문의처(`appdevchallenge@hyundai-partners.com`)에 재현 조건(`Pleos Connect Emulator 2.1.0 ARM64`, `NaviHelper 3.0.5`, 내비 `3.3.2-rc5-hotfix.3`), `addWaypoint()` / `requestRouteWithWaypoints()` 재현 절차, `WaypointResponseRegressionTest`(76.231초 OK) 결과를 정리해 분리 보고했다([원본 확인 요청 자료](https://github.com/majung-team/majung-vehicle-app/blob/main/docs/waypoint-provider-report.md)). 앱 측 방어 구현과 SDK 제공 측 수정 추적을 같은 완료로 섞지 않기 위해서다.
+> [!NOTE]
+> 이 현상은 앱 코드 안에서만 땜질하고 끝내지 않았다. 2026년 10월 29일 공모전 공식 문의처(`appdevchallenge@hyundai-partners.com`)에 재현 조건(`Pleos Connect Emulator 2.1.0 ARM64`, `NaviHelper 3.0.5`, 내비 `3.3.2-rc5-hotfix.3`), `addWaypoint()` / `requestRouteWithWaypoints()` 재현 절차, `WaypointResponseRegressionTest`(76.231초 OK) 결과를 정리해 분리 보고했다([원본 확인 요청 자료](https://github.com/majung-team/majung-vehicle-app/blob/main/docs/waypoint-provider-report.md)). 앱 측 방어 구현과 SDK 제공 측 수정 추적을 같은 완료로 섞지 않기 위해서다.
 
 ---
 
@@ -77,11 +84,11 @@
 
 ## 확인한 것과 확인하지 못한 것
 
-**에뮬레이터·자동 시험으로 확인한 내용**
-
-- `WaypointResponseRegressionTest` (2026-10-29, 별도 Pleos 에뮬레이터, `76.231초 OK`): `addWaypoint()`와 `requestRouteWithWaypoints()` 모두 `(0, 0)` 재현 환경에서 요청 `poiId` 1건 일치, 선택 좌표 매칭, 경유지 `remainTime`과 최종 목적지 `remainTime` 분리, 새 `DestinationReader` 재연결 복구 통과.
-- `existing-waypoint-recovery-2026-10-31.json`: 단위 60개 + 실제 SDK·Android 복구 시험 6건(`156.079초`) 통과. ID 없는 경유지 재선택, 경유지 2곳 순서 유지 및 최종 목적지 보존 확인.
-- `RouteValidation`·`WaypointInsertion`·`NavigationConnectionTimeoutTest`·`RequestPickupFlowTest`: PR `#113` 이후 단위 시험·Lint·APK 빌드 통과.
+| 검증 · 시험 대상 | 실행 환경 · 기준 | 확인 결과 |
+| --- | --- | --- |
+| **`WaypointResponseRegressionTest`** | 별도 Pleos 에뮬레이터 (2026-10-29) | `(0, 0)` 환경 `poiId` 1건 매칭·ETA 분리·재연결 (`76.231초 OK`) |
+| **`existing-waypoint-recovery`** | 단위 60 + SDK·Android 6건 (10-31) | ID 없는 경유지 재선택·2곳 순서·최종 목적지 보존 (`156.079초`) |
+| **`RouteValidation` 외 3종 · 빌드** | 로컬 단위 시험 · Lint · APK (PR `#113` 이후) | 확인 간격·세대 번호 타임아웃·재선택 복구 단위 검증 통과 |
 
 **확인하지 못한 점**
 

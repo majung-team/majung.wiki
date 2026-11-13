@@ -31,6 +31,9 @@
 
 실시간 갱신에서 가장 고민한 지점은 SSE 이벤트 자체에 차량 좌표나 픽업 상태 전체 JSON을 실어 보낼 것인가였다. 결론은 **SSE는 "변화가 있으니 다시 읽어라"라는 신호만 보내고, 실제 데이터는 기존 인증된 REST API로 다시 조회한다**는 방향이었다.
 
+> [!TIP]
+> 실시간 동기화의 핵심 원칙은 **SSE가 상태 변경 신호(`event: changed` / `data: refresh`)만 보내고, 실제 스냅샷은 인증된 REST API를 다시 조회해 맞추는 구조**다. SSE 프레임 역전이나 캐시 스냅샷 오염 없이 재연결과 권한 차단을 단순하게 다룰 수 있다.
+
 `majung-web/stream.js`와 백엔드 `PickupEventsApi.java`(`102a9a4`)는 다음과 같이 동작한다.
 
 1. `EventSource`는 URL 쿼리에 토큰을 붙이지 않고는 Bearer 헤더를 실을 수 없기 때문에, 웹에서는 `fetch` 스트리밍 기반 `openPickupStream()`을 써서 게스트 토큰을 `Authorization` 헤더에, 회원 요청 SSE(`/api/v1/ride-requests/{id}/events`)는 `same-origin` HttpOnly 세션 쿠키로 보낸다.
@@ -51,12 +54,12 @@ iOS 동반 앱 쪽에서는 실제 iPhone 사용 흐름과 UI 테스트에서 �
 
 ## 확인한 것과 확인하지 못한 것
 
-**확인한 내용**
-
-- 차량 `ad3ffd6`: QR 표시 중 3틱 폴링 단축 및 `AWAITING_VEHICLE_CONFIRMATION` 시 자동 확인 대화상자 트리거 구현.
-- 웹 `#88` (`1cbd1c2`, 11월 5일 회귀 시험 81건 / 11월 12일 `npm test 104 passed`): 요청 지도 높이, 준비 상태 중복 요청 방지·차량 수신 sequence 구분, 동일 차량명 코드·`linkedAt` 표기, `openPickupStream` SSE 재조회 검증.
-- 백엔드 `102a9a4`: 요청·초대 목록 SSE(`GET /api/v1/ride-requests/events`)와 세션 검증(`PickupEventsAuthorizationTest`), 백엔드 125 tests (`0 failures`, `1 skipped`).
-- iOS `c4ac2cb`, `9bbcf43`, PR `#29`(`fadb31d`), `e88cbb8`: 시뮬레이터 환경에서 `MajungTests`(24개) 및 `MajungUITests`(6개)로 fragment 파싱, 자동 폴링·수동 상태 확인 분리 검증.
+| 클라이언트 · 영역 | 해결한 동기화 문제 | 확인 · 테스트 근거 |
+| --- | --- | --- |
+| **차량 (`ad3ffd6`)** | 3틱 QR 폴링 · 확인 팝업 자동화 | `AWAITING_VEHICLE_CONFIRMATION` 트리거 |
+| **모바일 웹 (`#88`)** | 지도 `304px` · 준비 상태 덮어쓰기 차단 · `linkedAt` 구분 | `npm test` 104건 통과 (`0188bd2`) |
+| **백엔드 (`102a9a4`)** | 목록 SSE + `verifyActiveSession()` 세션 철회 차단 | JUnit 124/125 (`0 failures, 1 skipped`) |
+| **iOS (`c4ac2cb` · `#29`)** | `AVFoundation` 스캐너 · 한 줄 입력 · UI 폴링/수동 분리 | `MajungTests` 26 · `MajungUITests` 6 (시뮬레이터) |
 
 **확인하지 못한 점**
 

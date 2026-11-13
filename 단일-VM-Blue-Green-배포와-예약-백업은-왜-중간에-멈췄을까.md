@@ -6,6 +6,13 @@
 
 구조를 처음 올리고 실제 운영을 돌리자 개발 환경 단위 테스트에서는 안 보이던 운영 장애 네 건이 차례대로 터졌다. (VM 호스트명, 내부 IP, GCP 프로젝트 번호 등 비공개 인프라 식별자는 공개 문서에 남기지 않는다.)
 
+| 사건 | 증상 · 근본 원인 | 복구 · 재발 방지 조치 | 검증 결과 |
+| --- | --- | --- | --- |
+| **#66 만료 멈춤** | `/etc/majung 0700`으로 `majung` 계정이 `active-slot` 읽기 실패 | 디렉터리 `root:majung 0710` · 비밀 `0600` · `runuser` 검사 | 서버 재시작 없이 `EXPIRED` 자동 복구<br>`JobSelectorAccessTest` 등 27 tests |
+| **#75 기동 30초 초과** | 단일 VM 동시 기동 약 32초 vs 기본 `attempts=30` | 후보 서버 대기 `CANDIDATE_START_ATTEMPTS = 75` | `test_candidate_healthy_after_thirty...`<br>Blue-Green 스위칭 단위 검증 통과 |
+| **#56 백업 손상** | `gcloud` 최초 SSH 키 안내 문구가 `tar stdout`에 혼입 | 백업 전 `~/.ssh/google_compute_engine` silent 생성 | Actions `41158789207` 해시 일치<br>`RestoreVerification` 25.68초 통과 |
+| **#62 예약 WIF 거절** | WIF 조건이 `schedule` 이벤트 차단 (09:30 KST 실패) | `backup.yml@refs/heads/main` `schedule` 한시 허용 | Actions `41401001422` 재시도 성공<br>공개 health `UP` 유지 |
+
 ---
 
 ## 사건 1. 픽업 자동 만료가 통째로 멈췄다 (`#66`, `6dcb8d9`)
@@ -80,10 +87,10 @@ PR [#56](https://github.com/majung-team/majung-backend/commit/01c0008c693cc275f9
 - 단일 VM Blue-Green 전환, Caddy 트래픽 전환·실패 시 롤백, `/etc/majung` 최소 권한 격리(`0710` / 비밀 `0600`), 75초 기동 대기(`release.py` · `test_blue_green.py`).
 - 비공개 Cloud Storage 왕복 해시 대조 및 `RestoreVerification` 격리 DB 복원·HTTP 세션 검증(10월 31일, 25.68초) 및 11월 2일 예약 백업 WIF 복구.
 
-**아직 자동화·보장하지 않는 한계**
-
-- 현재 Blue-Green 배포는 애플리케이션 슬롯 간 트래픽을 되돌릴 수 있지만 DB 스키마 마이그레이션 자체를 자동 롤백하지는 않는다. 구버전이 함께 읽을 수 있는 확장 스키마를 먼저 배포하고, 구버전이 완전히 내려간 뒤 삭제/제약을 가하는 2단계 방식을 전제한다.
-- 외부 복사본 SHA-256 해시 일치는 파일 무결성 검증이며, PostgreSQL 실제 기동·복원 시험(`majung-restore-check.timer`)과 서로 대체되지 않는다.
+> [!CAUTION]
+> **트래픽 롤백과 DB·복원 검증의 경계**:
+> - Blue-Green 배포는 애플리케이션 슬롯 간 트래픽을 되돌릴 수 있지만 DB 스키마 마이그레이션 자체를 자동 롤백하지 않는다(확장 스키마 선배포 후 구버전 종료 뒤 제약·삭제하는 2단계 전제).
+> - 외부 복사본 SHA-256 해시 일치는 파일 무결성 검증이며, PostgreSQL 실제 기동·복원 시험(`majung-restore-check.timer`)과 서로 대체되지 않는다.
 
 ---
 
