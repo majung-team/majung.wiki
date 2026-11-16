@@ -6,6 +6,17 @@
 
 [프로젝트 소개](https://github.com/majung-team/majung) · [시연 영상](https://github.com/majung-team/majung/blob/main/docs/pickup-demo.md) · [서비스 이용 안내](https://github.com/majung-team/majung/wiki/서비스-이용-안내)
 
+<!-- wiki-visual-20261116:start -->
+<details>
+<summary>차량과 탑승자는 어떤 화면을 볼까?</summary>
+
+<img src="https://raw.githubusercontent.com/wiki/majung-team/majung/images/vehicle-passenger-demo.png" width="900" alt="왼쪽 차량 내비게이션의 도착 시간과 오른쪽 탑승자 웹의 위치·준비 상태 화면을 나란히 보여주는 시연 장면">
+
+왼쪽은 차량 내비게이션, 오른쪽은 탑승자 웹이다. 같은 픽업의 도착 시간을 보면서 탑승자가 준비 상태를 전달한다. 제출한 11월 10일 시연 영상의 20초 장면이며, 촬영 APK는 `0.2.29-preview`다. 최종 제출 APK `0.2.36-preview` 및 실차 시험과 구분한다.
+
+</details>
+<!-- wiki-visual-20261116:end -->
+
 ## 기술 회고
 
 <table>
